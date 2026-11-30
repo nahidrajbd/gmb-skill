@@ -2,6 +2,15 @@
 
 All notable changes to the Google Business Profile Manager agent skill will be documented here.
 
+## [1.0.1] - 2026-11-30
+
+### Fixed
+- LICENSE replaced with the exact standard MIT License text, so GitHub detects the license as MIT instead of Other.
+
+### Added
+- CONTRIBUTING.md with contribution ground rules for this skill.
+- GitHub issue templates for bug reports and feature requests.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
