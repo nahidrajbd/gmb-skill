@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Compatibility](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex-brightgreen.svg)](#installation--setup)
+[![Compatibility](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex%20%7C%20Muse-brightgreen.svg)](#installation--setup)
 
 An open-source skill that equips AI agents to audit, optimize, and manage **Google Business Profiles** (formerly **Google My Business** / **GMB**) for any business.
 
@@ -89,6 +89,21 @@ git clone https://github.com/nahidrajbd/gmb-skill.git ~/.gemini/antigravity/skil
 ### Claude / Claude Code
 - **Claude Web / Desktop**: Zip this repository and upload it through the Skills/Instructions manager, or paste the content of `SKILL.md` into your Project Instructions.
 - **Claude Code**: Clone into your project directory or reference `SKILL.md` in `.claude/skills/`.
+
+### Muse
+
+Muse (Meta's personal AI agent) discovers custom skills from the workspace skills folder. Install with one command:
+
+```bash
+git clone https://github.com/nahidrajbd/gmb-skill.git ~/workspace/custom-skills/google-business-profile-manager
+```
+
+Or copy this repository manually so that `SKILL.md` sits at `~/workspace/custom-skills/google-business-profile-manager/SKILL.md`, keeping the `references/` and `templates/` folders beside it.
+
+No configuration or API key is needed. Once the folder is in place, just ask in chat:
+
+- *"Audit [Business Name] in [City]"* and Muse runs the Tier 1 Quick Audit with the 100-point score.
+- *"Draft a 30-day Google Posts calendar for [Business Name]"* and Muse loads the templates and prepares the content for your approval.
 
 ### Cursor & Codex
 Add this repository to your project workspace or reference `SKILL.md` in your `.cursorrules` or system prompt.

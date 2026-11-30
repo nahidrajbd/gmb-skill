@@ -2,6 +2,11 @@
 
 All notable changes to the Google Business Profile Manager agent skill will be documented here.
 
+## [Unreleased]
+
+### Added
+- Muse installation guide in the README, with one-command install into the Muse custom skills folder.
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed
