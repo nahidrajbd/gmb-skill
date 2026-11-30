@@ -1,0 +1,21 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Agent and IDE Artifacts
+.idea/
+.vscode/
+*.swp
+*.tmp
+*~
+
+# Archives and Packages
+*.zip
+*.tar.gz
+
+# Node / Python logs (if tooling added later)
+*.log
+npm-debug.log*
+__pycache__/
+*.pyc
