@@ -1,79 +1,116 @@
-# Google Business Profile Manager — AI Agent Skill
+# Google Business Profile Manager (GBP / GMB) — AI Agent Skill
 
-An open-source skill specification that equips AI agents to manage, audit, and optimize Google Business Profiles (GBP) for any business with local SEO best practices and strict policy safeguards.
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Compatibility](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex-brightgreen.svg)](#installation--setup)
 
-Compatible with **Google Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other modern AI agent environments.
-
----
-
-## Highlights
-
-- **Universal & Business-Neutral**: Operates without pre-baked business assumptions. Dynamically adapts to any business name, category, or locale provided by the user.
-- **Accuracy First**: Strictly prohibits inventing business facts, pricing, opening hours, fake reviews, or competitor data.
-- **Explicit Approval Gates**: Enforces a read-only default. All public profile edits, posts, media updates, and review responses require explicit user confirmation.
-- **Local SEO & Category Intelligence**: Researches local search intent, identifies proper primary and secondary categories, and optimizes business descriptions without keyword stuffing.
-- **Actionable Audit Framework**: Formats audit results into prioritized matrices (High, Medium, Low impact) for clear client reporting.
+An open-source skill that equips AI agents to audit, optimize, and manage **Google Business Profiles** (formerly **Google My Business** / **GMB**) for any business.
 
 ---
 
-## Repository Structure
+## ⚡ Quick Audit Preview
+
+Give the agent just a **Business Name and City** — no lengthy questionnaire required. The agent inspects the public listing and generates an instant 100-point audit:
+
+```markdown
+# GBP Audit: Apex Physio Care — Seattle, WA
+Overall Health Score: 54 / 100 (Grade C - Needs Work)
+
+Pillar Breakdown:
+- Core Profile & NAP:    16 / 25  (Hours conflict with website)
+- Services & Catalog:    10 / 20  (Missing secondary categories)
+- Media & Visuals:        6 / 15  (No uploads in last 90 days)
+- Reviews & Reputation:  15 / 25  (3 recent reviews unanswered)
+- Engagement & Posts:     7 / 15  (Stale post feed)
+
+Top 5 High-Impact Fixes:
+1. Add secondary categories: "Sports Medicine Clinic" & "Physical Therapy Clinic".
+2. Fix weekend opening hours to match confirmed schedule.
+3. Publish responses to 3 unanswered patient reviews.
+4. Expand description from 90 to 650 characters using local neighborhood terms.
+5. Upload 4 fresh on-site photos (exterior entrance + treatment rooms).
+```
+
+---
+
+## 🛡️ Honest Expectations & Safety Up Front
+
+- **No API Key Required**: Operates using publicly accessible listing details and information provided by the business owner.
+- **Human in the Loop**: Read-only audits and content drafts are generated automatically; **no live public changes or posts are ever published without explicit owner approval**.
+- **Zero Hallucination**: Never invents hours, pricing, staff names, or fake reviews.
+- **Policy Compliant**: Follows Google Business Profile guidelines (no keyword stuffing, no fake locations).
+
+---
+
+## 📂 Repository Layout
 
 ```text
-├── SKILL.md             # Core agent skill instructions and operational rules
-├── README.md            # Documentation and multi-agent setup guide
-├── .gitignore           # Standard repository ignore definitions
-└── examples/            # Reference workflows and output templates
-    └── sample-audit.md  # Example audit output report
+├── SKILL.md                          # Lean core skill router & operational guardrails
+├── README.md                         # Documentation, visual preview & multi-agent setup
+├── LICENSE                           # Open-source MIT license
+├── CHANGELOG.md                      # Release notes and version history
+├── .gitignore                        # Git ignore definitions
+├── references/                       # Deep guidance loaded by the agent on demand
+│   ├── audit-rubric.md               # 100-point scoring formula & grade tiers
+│   ├── category-guide.md             # Primary vs. secondary category strategy
+│   └── policy-guardrails.md          # Google content policies & approval safeguards
+├── templates/                        # Ready-to-use business assets
+│   ├── business-description.md       # 750-character fill-in template with character budget
+│   ├── 30-day-posts-calendar.md      # 10-post monthly calendar with call-to-action buttons
+│   ├── review-reply-bank.md          # Ready-to-use reply formulas (5-star, 4-star, 3-star, critical)
+│   ├── photo-checklist.md            # Photo dimensions, shot list & upload frequency
+│   └── categories-cheat-sheet.md     # Category pairings for clinics, shops, restaurants & trades
+└── examples/
+    └── sample-audit.md               # Complete sample 100-point audit report
 ```
 
 ---
 
-## Installation & Setup
+## 🚀 Two-Tiered Flow
 
-### 1. Google Antigravity
+1. **Tier 1 — Quick Audit (Default Shortcut)**:
+   - Provide just a **Name + City** (e.g., *"Audit Blue Harbor Bakery in Portland"*).
+   - The agent finds the public listing, calculates the 100-point GBP Score, and surfaces the **Top 5 Fixes**.
+2. **Tier 2 — Deep Management & Execution (On Demand)**:
+   - Only when you ask to draft content or fix items does the agent ask for specific business details.
+   - Generates optimized descriptions, monthly post schedules, and review response drafts from the `templates/` folder.
 
+---
+
+## 📦 Installation & Setup
+
+### Google Antigravity
 Clone or copy this repository into your user skills directory:
-
 ```bash
-# Clone directly into Antigravity's skill path
 git clone https://github.com/nahidrajbd/gmb-skill.git ~/.gemini/antigravity/skills/google-business-profile-manager
 ```
+*Antigravity automatically discovers the skill and activates it when you mention Google Business Profile, GMB, or Google My Business.*
 
-The skill will be auto-discovered by Antigravity and invoked whenever you ask to manage, audit, or optimize a Google Business Profile.
+### Claude / Claude Code
+- **Claude Web / Desktop**: Zip this repository and upload it through the Skills/Instructions manager, or paste the content of `SKILL.md` into your Project Instructions.
+- **Claude Code**: Clone into your project directory or reference `SKILL.md` in `.claude/skills/`.
 
-### 2. Claude & Claude Code
-
-- **Claude Desktop / Web**: Zip this folder and upload it through the Skills/Custom instructions manager, or paste the content of `SKILL.md` into your Project / Agent system instructions.
-- **Claude Code**: Reference this directory in your project rules or copy `SKILL.md` into your project's `.claude/skills/` directory.
-
-### 3. Cursor & Codex
-
-Add a reference to `SKILL.md` within `.cursorrules`, `.agent/skills/`, or your workspace system prompt.
+### Cursor & Codex
+Add this repository to your project workspace or reference `SKILL.md` in your `.cursorrules` or system prompt.
 
 ---
 
-## Core Operational Workflow
+## 💡 Example Prompts
 
-1. **Identification**: Identify the business, address/service area, primary offering, and target audience before suggesting actions.
-2. **Inspection / Read-Only Audit**: Check the existing listing and compare it against local category standards and competitors.
-3. **Prioritized Recommendations**:
-   - **High Priority**: Incorrect NAP (Name, Address, Phone), wrong primary category, suspension risk.
-   - **Medium Priority**: Incomplete service menus, weak description, missing attributes, unanswered reviews.
-   - **Low Priority**: Google Posts planning, additional photos, minor copy enhancements.
-4. **Approval Gate**: Review all proposed modifications with the user before applying or publishing.
+- *"Audit [Business Name] in [City] and give me a 100-point health score with the top 5 fixes."*
+- *"Suggest the best primary and secondary GMB categories for a dental clinic in Dallas."*
+- *"Draft a 750-character Google Business Profile description for our boutique hotel."*
+- *"Create a 30-day Google Posts calendar highlighting our seasonal spring promotion."*
+- *"Draft professional responses for these two 2-star reviews without escalating publicly."*
 
 ---
 
-## Example Prompts
+## 🏷️ Suggested GitHub Topics
 
-- *"Run a complete audit for [Business Name] in [City] and recommend high-impact local SEO improvements."*
-- *"Suggest the best primary and secondary Google Business Profile categories for a residential plumbing contractor in Austin, TX."*
-- *"Draft a 14-day Google Posts content calendar highlighting our seasonal spring promotion."*
-- *"Review these 3 customer reviews and prepare professional response drafts for my approval."*
-- *"Rewrite my business description to improve local relevance without keyword stuffing."*
+`google-business-profile`, `google-my-business`, `gmb`, `local-seo`, `ai-skill`, `claude-skill`, `antigravity-skill`, `seo-audit`
 
 ---
 
 ## License
 
-This project is open-source under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the [MIT License](LICENSE).
