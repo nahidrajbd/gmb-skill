@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Quick Audit demo: a physiotherapy clinic in Rajshahi improved from 55 to 66 out of 100">
+  <rect width="960" height="420" rx="16" fill="#0f172a"/>
+  <text x="48" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#f8fafc">Quick Audit demo</text>
+  <text x="48" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#cbd5e1">Real v1.0.1 audit: a physiotherapy clinic in Rajshahi, Bangladesh</text>
+  <rect x="48" y="140" width="400" height="150" rx="12" fill="#1e293b"/>
+  <text x="76" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#94a3b8">Before fixes</text>
+  <text x="76" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#fbbf24">55<tspan font-size="24" fill="#94a3b8"> / 100</tspan></text>
+  <text x="472" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="40" fill="#38bdf8">&#8594;</text>
+  <rect x="512" y="140" width="400" height="150" rx="12" fill="#1e293b"/>
+  <text x="540" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#94a3b8">After approved fixes</text>
+  <text x="540" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#34d399">66<tspan font-size="24" fill="#94a3b8"> / 100</tspan></text>
+  <text x="48" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#cbd5e1">Fixes applied with owner approval: description, services, review replies, cover photo.</text>
+  <text x="48" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#94a3b8">Business name withheld. No invented numbers. Every public change needs owner approval.</text>
+</svg>
