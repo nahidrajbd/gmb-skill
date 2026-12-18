@@ -6,9 +6,9 @@
 
 An open-source skill that equips AI agents to audit, optimize, and manage **Google Business Profiles** (formerly **Google My Business** / **GMB**) for any business.
 
-![Quick Audit demo: a physiotherapy clinic in Rajshahi improved from 55 to 66 out of 100 after approved fixes](assets/quick-audit-demo.svg)
+![Quick Audit demo: a physiotherapy clinic in Rajshahi improved from 37 to 66 out of 100 after approved fixes](assets/quick-audit-demo.svg)
 
-*Real v1.0.1 Quick Audit result: a physiotherapy clinic in Rajshahi scored 55/100, then 66/100 after owner-approved fixes. Business name withheld.*
+*Real v1.0.1 Quick Audit result: a physiotherapy clinic in Rajshahi scored 37/100, then 66/100 after owner-approved fixes. Business name withheld.*
 
 ---
 
